@@ -1,26 +1,93 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-green: #10B981;
+  --color-green-dark: #059669;
+  --color-green-light: #D1FAE5;
+  --color-green-pale: #ECFDF5;
+  --color-text: #111827;
+  --color-text-med: #4B5563;
+  --color-text-light: #9CA3AF;
+  --color-border: #E5E7EB;
+  --color-off-white: #F9FAFB;
+  --color-warm-white: #FAFAF9;
+
+  --font-display: var(--font-outfit), 'Outfit', sans-serif;
+  --font-sans: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: #111827;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display { font-family: var(--font-outfit), 'Outfit', sans-serif; }
+
+/* Dot grid for hero */
+.bg-dot-grid {
+  background-image: radial-gradient(circle, #D1FAE5 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Fade-up animation for scroll entrance */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+.animate-fade-up-d1 { animation-delay: 0.1s; }
+.animate-fade-up-d2 { animation-delay: 0.2s; }
+.animate-fade-up-d3 { animation-delay: 0.3s; }
+.animate-fade-up-d4 { animation-delay: 0.4s; }
+.animate-fade-up-d5 { animation-delay: 0.5s; }
+
+/* Count-up number animation */
+@keyframes count-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-count {
+  animation: count-up 0.5s ease forwards;
+}
+
+/* Button hover */
+.btn-green {
+  background: #10B981;
+  color: white;
+  transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn-green:hover {
+  background: #059669;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
+}
+.btn-ghost {
+  border: 2px solid #E5E7EB;
+  color: #111827;
+  background: transparent;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.btn-ghost:hover {
+  border-color: #10B981;
+  background: #ECFDF5;
+}
+
+/* Card hover */
+.card-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up { animation: none !important; opacity: 1 !important; }
 }
