@@ -1,40 +1,73 @@
 import Link from 'next/link'
 
-export default function Logo({ variant = 'dark', size = 'md', showTagline = false }: {
-  variant?: 'dark' | 'light'
+export default function Logo({ size = 'md' }: {
   size?: 'sm' | 'md' | 'lg'
-  showTagline?: boolean
 }) {
-  const textColor = variant === 'light' ? '#FFFFFF' : '#111827'
-  const tagColor = variant === 'light' ? 'rgba(255,255,255,0.5)' : '#9CA3AF'
-  const iconSize = size === 'sm' ? 24 : size === 'lg' ? 40 : 32
-  const textClass = size === 'sm' ? 'text-lg' : size === 'lg' ? 'text-3xl' : 'text-2xl'
+  const markSize  = size === 'sm' ? 32 : size === 'lg' ? 48 : 38
+  const markFont  = size === 'sm' ? 13 : size === 'lg' ? 19 : 15
+  const wordSize  = size === 'sm' ? 16 : size === 'lg' ? 22 : 19
+  const tracking  = '0.13em'
 
   return (
-    <Link href="/" className="inline-flex flex-col items-start gap-0.5 no-underline">
-      <div className="flex items-center gap-2">
-        {/* Star + tap ripple icon */}
-        <svg width={iconSize} height={iconSize} viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-          {/* Outer ripple */}
-          <circle cx="20" cy="20" r="18" stroke="#10B981" strokeWidth="1.5" strokeOpacity="0.25" />
-          {/* Inner ripple */}
-          <circle cx="20" cy="20" r="12" stroke="#10B981" strokeWidth="1.5" strokeOpacity="0.5" />
-          {/* Star */}
-          <path d="M20 8l2.94 6.26 6.56.96-4.75 4.63 1.12 6.55L20 23.27l-5.87 3.13 1.12-6.55L10.5 15.22l6.56-.96L20 8z"
-            stroke="#10B981" strokeWidth="1.5" strokeLinejoin="round" fill="none" />
-          {/* Center dot */}
-          <circle cx="20" cy="20" r="2.5" fill="#10B981" />
-        </svg>
-        {/* Wordmark */}
-        <span className={`font-display font-bold leading-none ${textClass}`} style={{ color: textColor }}>
-          Five<span style={{ color: '#10B981' }}>Tapp</span>
+    <Link href="/" className="inline-flex items-center gap-3 no-underline select-none">
+      {/* 5T Glow Stack monogram */}
+      <div
+        className="relative flex items-center justify-center rounded-xl flex-shrink-0"
+        style={{
+          width:  markSize,
+          height: markSize,
+          background: '#0a0a0a',
+          border: '1.5px solid rgba(16,185,129,0.55)',
+          boxShadow: [
+            '0 0  6px rgba(16,185,129,0.5)',
+            '0 0 14px rgba(16,185,129,0.3)',
+            '0 0 28px rgba(16,185,129,0.15)',
+            '0 0 48px rgba(16,185,129,0.07)',
+            'inset 0 0 10px rgba(16,185,129,0.06)',
+          ].join(', '),
+        }}
+      >
+        {/* Outer halo rings (purely decorative) */}
+        <div
+          className="absolute rounded-xl pointer-events-none"
+          style={{
+            inset: -4,
+            border: '1px solid rgba(16,185,129,0.18)',
+            borderRadius: 'calc(0.75rem + 4px)',
+          }}
+        />
+        <div
+          className="absolute rounded-xl pointer-events-none"
+          style={{
+            inset: -8,
+            border: '1px solid rgba(16,185,129,0.09)',
+            borderRadius: 'calc(0.75rem + 8px)',
+          }}
+        />
+
+        {/* 5T mark */}
+        <span
+          className="font-display font-black leading-none text-glow"
+          style={{
+            fontSize: markFont,
+            color: '#10B981',
+            letterSpacing: '0.04em',
+          }}
+        >
+          5T
         </span>
       </div>
-      {showTagline && (
-        <span className="text-[9px] font-semibold uppercase tracking-[0.25em] ml-10" style={{ color: tagColor }}>
-          Reviews on Autopilot
-        </span>
-      )}
+
+      {/* FIVETAPP wordmark */}
+      <span
+        className="font-display font-extrabold leading-none text-white"
+        style={{
+          fontSize: wordSize,
+          letterSpacing: tracking,
+        }}
+      >
+        FIVE<span style={{ color: '#10B981' }}>TAPP</span>
+      </span>
     </Link>
   )
 }

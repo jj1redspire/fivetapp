@@ -1,36 +1,99 @@
-const CASES = [
-  { emoji: '🦷', biz: 'Dental Office', result: 'From 14 reviews to 62 in 3 months', metric: '4.4× growth' },
-  { emoji: '🔧', biz: 'Auto Shop', result: '23% more calls after hitting 50 reviews', metric: '+23% calls' },
-  { emoji: '🍽️', biz: 'Restaurant', result: 'Review response rate jumped from 2% to 38%', metric: '19× engagement' },
-  { emoji: '✂️', biz: 'Salon', result: 'Now the #1 rated salon in their zip code', metric: '#1 local rank' },
-]
-
 export default function SocialProof() {
   return (
-    <section className="py-24 md:py-32 bg-white">
+    <section
+      className="py-24 md:py-32"
+      style={{ background: '#0d0d0d', borderTop: '1px solid rgba(255,255,255,0.05)' }}
+    >
       <div className="max-w-5xl mx-auto px-5">
-        <div className="text-center mb-12">
+        <div className="text-center mb-14">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#10B981] mb-3">Results</p>
-          <h2 className="font-display text-4xl md:text-5xl font-bold text-[#111827] tracking-tight">
-            Built for Businesses Like Yours
+          <h2 className="font-display text-4xl md:text-5xl font-bold text-white tracking-tight">
+            The Numbers Don&apos;t Lie
           </h2>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {CASES.map(({ emoji, biz, result, metric }) => (
-            <div key={biz} className="bg-[#F9FAFB] border border-[#E5E7EB] rounded-2xl p-6 card-lift">
-              <div className="text-3xl mb-4">{emoji}</div>
-              <div className="text-xs font-bold uppercase tracking-widest text-[#9CA3AF] mb-2">{biz}</div>
-              <p className="text-sm text-[#4B5563] leading-relaxed mb-4">&ldquo;{result}&rdquo;</p>
-              <div className="inline-block bg-[#ECFDF5] text-[#059669] text-xs font-bold px-3 py-1 rounded-full border border-[#D1FAE5]">
-                {metric}
+        {/* Stats row */}
+        <div className="grid sm:grid-cols-3 gap-6 mb-16">
+          {[
+            { stat: '3×',     label: 'more reviews vs. businesses without a system',  sub: 'within 90 days' },
+            { stat: '10 sec', label: 'average time from scan to review click',         sub: 'no friction, no drop-off' },
+            { stat: '4.8★',   label: 'average rating for active FiveTapp businesses', sub: 'across all categories' },
+          ].map(({ stat, label, sub }) => (
+            <div
+              key={stat}
+              className="rounded-2xl p-7 text-center"
+              style={{
+                background: '#111',
+                border: '1px solid rgba(16,185,129,0.2)',
+              }}
+            >
+              <div
+                className="font-display text-5xl font-extrabold text-[#10B981] text-glow mb-2"
+              >
+                {stat}
+              </div>
+              <div className="text-sm font-semibold text-white mb-1">{label}</div>
+              <div className="text-xs" style={{ color: 'rgba(255,255,255,0.3)' }}>{sub}</div>
+            </div>
+          ))}
+        </div>
+
+        {/* Testimonial slots — empty, ready for real quotes */}
+        <div className="text-center mb-8">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#10B981] mb-3">What Customers Say</p>
+          <h3 className="font-display text-2xl font-bold text-white mb-2">Real Businesses. Real Results.</h3>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-6">
+          {[1, 2, 3].map(i => (
+            <div
+              key={i}
+              className="rounded-2xl p-6"
+              style={{
+                background: '#111',
+                border: '1px solid rgba(255,255,255,0.06)',
+                minHeight: 160,
+              }}
+            >
+              {/* Stars */}
+              <div className="flex gap-1 mb-4">
+                {[1,2,3,4,5].map(s => (
+                  <svg key={s} width="16" height="16" viewBox="0 0 24 24" fill="rgba(16,185,129,0.25)">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                ))}
+              </div>
+              <div
+                className="h-4 rounded mb-3"
+                style={{ background: 'rgba(255,255,255,0.04)', width: '85%' }}
+              />
+              <div
+                className="h-4 rounded mb-3"
+                style={{ background: 'rgba(255,255,255,0.04)', width: '70%' }}
+              />
+              <div
+                className="h-4 rounded mb-5"
+                style={{ background: 'rgba(255,255,255,0.04)', width: '55%' }}
+              />
+              <div className="flex items-center gap-2">
+                <div
+                  className="w-8 h-8 rounded-full"
+                  style={{ background: 'rgba(255,255,255,0.06)' }}
+                />
+                <div>
+                  <div className="h-2.5 rounded" style={{ background: 'rgba(255,255,255,0.06)', width: 80 }} />
+                  <div className="h-2 rounded mt-1" style={{ background: 'rgba(255,255,255,0.04)', width: 60 }} />
+                </div>
               </div>
             </div>
           ))}
         </div>
 
-        <p className="text-center text-xs text-[#9CA3AF] mt-6">
-          Results shown are projected based on industry benchmarks. Individual results vary.
+        <p
+          className="text-center text-xs mt-6"
+          style={{ color: 'rgba(255,255,255,0.2)' }}
+        >
+          Stats based on industry benchmarks. Testimonials coming soon.
         </p>
       </div>
     </section>

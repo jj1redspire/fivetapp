@@ -3,14 +3,9 @@
 @theme inline {
   --color-green: #10B981;
   --color-green-dark: #059669;
-  --color-green-light: #D1FAE5;
-  --color-green-pale: #ECFDF5;
-  --color-text: #111827;
-  --color-text-med: #4B5563;
-  --color-text-light: #9CA3AF;
-  --color-border: #E5E7EB;
-  --color-off-white: #F9FAFB;
-  --color-warm-white: #FAFAF9;
+  --color-bg: #0a0a0a;
+  --color-bg-card: #111111;
+  --color-bg-card-2: #161616;
 
   --font-display: var(--font-outfit), 'Outfit', sans-serif;
   --font-sans: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
@@ -18,25 +13,99 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+
 body {
-  background: #ffffff;
-  color: #111827;
+  background: #0a0a0a;
+  color: #f0f0f0;
   font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
-.font-display { font-family: var(--font-outfit), 'Outfit', sans-serif; }
-
-/* Dot grid for hero */
-.bg-dot-grid {
-  background-image: radial-gradient(circle, #D1FAE5 1px, transparent 1px);
-  background-size: 28px 28px;
+/* Subtle scanline texture over the whole page */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(255, 255, 255, 0.012) 3px,
+    rgba(255, 255, 255, 0.012) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
 }
 
-/* Fade-up animation for scroll entrance */
+.font-display { font-family: var(--font-outfit), 'Outfit', sans-serif; }
+
+/* Dark grid background */
+.bg-grid-dark {
+  background-image:
+    linear-gradient(rgba(16, 185, 129, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 185, 129, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Neon glow utilities */
+.glow-green {
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.5), 0 0 40px rgba(16, 185, 129, 0.25);
+}
+.glow-green-sm {
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.4), 0 0 20px rgba(16, 185, 129, 0.2);
+}
+.text-glow {
+  text-shadow: 0 0 20px rgba(16, 185, 129, 0.8), 0 0 40px rgba(16, 185, 129, 0.4);
+}
+
+/* Primary neon button */
+.btn-neon {
+  background: #10B981;
+  color: #0a0a0a;
+  font-weight: 700;
+  transition: box-shadow 0.2s ease, transform 0.15s ease;
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.45), 0 0 40px rgba(16, 185, 129, 0.2);
+}
+.btn-neon:hover {
+  box-shadow: 0 0 30px rgba(16, 185, 129, 0.7), 0 0 60px rgba(16, 185, 129, 0.35);
+  transform: translateY(-1px);
+}
+
+/* Ghost outline button */
+.btn-outline {
+  background: transparent;
+  color: #f0f0f0;
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.btn-outline:hover {
+  border-color: rgba(16, 185, 129, 0.5);
+  background: rgba(16, 185, 129, 0.06);
+}
+
+/* Dark card */
+.card-dark {
+  background: #111111;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.card-dark:hover {
+  border-color: rgba(16, 185, 129, 0.3);
+  box-shadow: 0 0 24px rgba(16, 185, 129, 0.08);
+  transform: translateY(-2px);
+}
+
+/* Neon card border */
+.card-neon {
+  background: #111111;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  box-shadow: 0 0 30px rgba(16, 185, 129, 0.06), inset 0 0 30px rgba(16, 185, 129, 0.02);
+}
+
+/* Fade-up entrance */
 @keyframes fade-up {
   from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 .animate-fade-up {
   animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -48,46 +117,16 @@ body {
 .animate-fade-up-d4 { animation-delay: 0.4s; }
 .animate-fade-up-d5 { animation-delay: 0.5s; }
 
-/* Count-up number animation */
-@keyframes count-up {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+/* Neon pulse dot */
+@keyframes neon-pulse {
+  0%, 100% { box-shadow: 0 0 4px #10B981, 0 0 8px #10B981; }
+  50%       { box-shadow: 0 0 8px #10B981, 0 0 20px #10B981, 0 0 30px #10B981; }
 }
-.animate-count {
-  animation: count-up 0.5s ease forwards;
-}
-
-/* Button hover */
-.btn-green {
-  background: #10B981;
-  color: white;
-  transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
-}
-.btn-green:hover {
-  background: #059669;
-  transform: translateY(-1px);
-  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
-}
-.btn-ghost {
-  border: 2px solid #E5E7EB;
-  color: #111827;
-  background: transparent;
-  transition: border-color 0.15s ease, background 0.15s ease;
-}
-.btn-ghost:hover {
-  border-color: #10B981;
-  background: #ECFDF5;
-}
-
-/* Card hover */
-.card-lift {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-.card-lift:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 16px 40px rgba(0,0,0,0.08);
+.pulse-neon {
+  animation: neon-pulse 2s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-up { animation: none !important; opacity: 1 !important; }
+  .pulse-neon { animation: none !important; }
 }
